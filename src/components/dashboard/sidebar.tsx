@@ -43,14 +43,17 @@ export function DashboardSidebar() {
         <SidebarMenu>
           {menuItems.map((item) => (
             <SidebarMenuItem key={item.href}>
-              <Link href={item.href} legacyBehavior passHref>
+              <Link href={item.href} passHref>
                 <SidebarMenuButton
+                  asChild
                   isActive={pathname === item.href}
                   tooltip={{ children: item.label, side: "right", align: "center" }}
                   className="justify-start"
                 >
-                  <item.icon className="h-5 w-5" />
-                  <span className="group-data-[collapsible=icon]:hidden">{item.label}</span>
+                  <>
+                    <item.icon className="h-5 w-5" />
+                    <span className="group-data-[collapsible=icon]:hidden">{item.label}</span>
+                  </>
                 </SidebarMenuButton>
               </Link>
             </SidebarMenuItem>
@@ -61,7 +64,7 @@ export function DashboardSidebar() {
         <form action={logout} className="w-full">
             <Button variant="ghost" className="w-full justify-start text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground">
                 <LogOut className="mr-2 h-5 w-5" />
-                <span className="group-data-[collapsible=icon]:hidden">Sair</span>
+                <span className="group-data-[collasonic=icon]:hidden">Sair</span>
             </Button>
         </form>
       </SidebarFooter>
