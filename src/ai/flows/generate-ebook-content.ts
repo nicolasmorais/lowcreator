@@ -33,7 +33,7 @@ const prompt = ai.definePrompt({
   name: 'generateEbookPrompt',
   input: {schema: GenerateEbookInputSchema},
   output: {schema: GenerateEbookOutputSchema},
-  prompt: `Com base no tema abaixo, crie um ebook completo com estilo envolvente, emojis, formatação clara e estrutura organizada. O conteúdo deve ser gerado em formato de texto, pronto para ser copiado e colado, sem exportações.
+  template: `Com base no tema abaixo, crie um ebook completo com estilo envolvente, emojis, formatação clara e estrutura organizada. O conteúdo deve ser gerado em formato de texto, pronto para ser copiado e colado, sem exportações.
 
 🧠 Regras:
 - Escreva como um especialista em infoprodutos digitais.
@@ -55,6 +55,7 @@ const prompt = ai.definePrompt({
 {{{description}}}
 `,
   config: {
+    model: 'googleai/gemini-1.5-flash-latest', // Explicitly set the model here
     safetySettings: [
         {
             category: 'HARM_CATEGORY_DANGEROUS_CONTENT',

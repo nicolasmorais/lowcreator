@@ -1,7 +1,7 @@
 'use client';
 
-import { useState } from 'react';
-import { useFormState, useFormStatus } from 'react-dom';
+import { useActionState } from 'react';
+import { useFormStatus } from 'react-dom';
 import { generateEbookAction } from './actions';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -12,10 +12,11 @@ import { AlertCircle, Copy, Loader2, Sparkles } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { ScrollArea } from '@/components/ui/scroll-area';
 
+// Define the initial state to match the expected structure
 const initialState = {
   success: false,
-  data: { content: '' },
-  error: '',
+  data: null,
+  error: null,
 };
 
 function SubmitButton() {
@@ -38,7 +39,8 @@ function SubmitButton() {
 }
 
 export default function EbookGeneratorPage() {
-  const [state, formAction] = useFormState(generateEbookAction, initialState);
+  // useActionState handles the form state updates
+  const [state, formAction] = useActionState(generateEbookAction, initialState);
   const { toast } = useToast();
 
   const handleCopyToClipboard = () => {
@@ -61,6 +63,7 @@ export default function EbookGeneratorPage() {
       </header>
       
       <Card className="shadow-lg">
+        {/* The form now correctly uses the formAction from useActionState */}
         <form action={formAction}>
           <CardHeader>
             <CardTitle>Descrição da Ideia</CardTitle>
@@ -86,6 +89,7 @@ export default function EbookGeneratorPage() {
         </form>
       </Card>
 
+      {/* Display the detailed error message from the action */}
       {state.error && (
         <Alert variant="destructive">
           <AlertCircle className="h-4 w-4" />
@@ -94,6 +98,7 @@ export default function EbookGeneratorPage() {
         </Alert>
       )}
       
+      {/* Display the generated content on success */}
       {state.success && state.data?.content && (
         <Card className="shadow-lg animate-in fade-in-50">
           <CardHeader>

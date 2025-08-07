@@ -17,7 +17,7 @@ import { Button } from '../ui/button';
 import { logout } from '@/app/actions';
 
 const menuItems = [
-  { href: '/dashboard/claude', label: 'Claude', icon: LayoutGrid },
+  { href: '/dashboard/ferramentas-ia', label: 'Ferramentas de IA', icon: LayoutGrid },
   { href: '/dashboard/ideias', label: 'Notas de Ideias', icon: Lightbulb },
   { href: '/dashboard/ebook', label: 'Gerador de Ebooks', icon: BookOpen },
   { href: '/dashboard/prompts', label: 'Notas de Prompts', icon: FileCode },
@@ -48,9 +48,12 @@ export function DashboardSidebar() {
                   isActive={pathname === item.href}
                   tooltip={{ children: item.label, side: "right", align: "center" }}
                   className="justify-start"
+                  asChild
                 >
+                  <>
                     <item.icon className="h-5 w-5" />
                     <span className="group-data-[collapsible=icon]:hidden">{item.label}</span>
+                  </>
                 </SidebarMenuButton>
               </Link>
             </SidebarMenuItem>
