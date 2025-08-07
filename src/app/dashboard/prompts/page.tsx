@@ -37,12 +37,12 @@ export default function PromptsPage() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const { toast } = useToast();
 
-  const { control, handleSubmit, register, reset, setValue, formState: { errors } } = useForm<Prompt>({
+  const { control, handleSubmit, register, reset, setValue, formState: { errors } } = useForm<Omit<Prompt, 'id'>>({
     resolver: zodResolver(promptSchema),
     defaultValues: { name: '', description: '', prompt: '' },
   });
 
-  const onSubmit = (data: Prompt) => {
+  const onSubmit = (data: Omit<Prompt, 'id'>) => {
     if (editingId) {
       setPrompts(prompts.map(p => (p.id === editingId ? { ...p, ...data } : p)));
       setEditingId(null);
@@ -102,7 +102,7 @@ export default function PromptsPage() {
     <div className="grid lg:grid-cols-3 gap-8">
       <div className="lg:col-span-1">
         <header className="mb-8 lg:mb-0">
-          <h1 className="text-4xl font-headline tracking-tight">Notas de Prompts</h1>
+          <h1 className="text-4xl font-headline tracking-tight">Prompts</h1>
           <p className="text-muted-foreground mt-2">
             Crie e organize sua biblioteca de prompts para agilizar seu trabalho com IA.
           </p>

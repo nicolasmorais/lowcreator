@@ -20,7 +20,7 @@ const menuItems = [
   { href: '/dashboard/ferramentas-ia', label: 'Ferramentas de IA', icon: LayoutGrid },
   { href: '/dashboard/ideias', label: 'Notas de Ideias', icon: Lightbulb },
   { href: '/dashboard/ebook', label: 'Gerador de Ebooks', icon: BookOpen },
-  { href: '/dashboard/prompts', label: 'Notas de Prompts', icon: FileCode },
+  { href: '/dashboard/prompts', label: 'Prompts', icon: FileCode },
   { href: '/dashboard/videos', label: 'Galeria de Vídeos', icon: Video },
   { href: '/dashboard/produtos-prontos', label: 'Produtos Prontos', icon: Package },
 ];
