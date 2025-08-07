@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
-import { Plus, Trash2, Edit, Save, Link as LinkIcon, ExternalLink } from 'lucide-react';
+import { Plus, Trash2, Edit, Save, Video as VideoIcon, ExternalLink } from 'lucide-react';
 import { getVideoThumbnail } from '@/lib/utils';
 import {
   Dialog,
@@ -19,32 +19,34 @@ import {
   DialogTrigger,
   DialogClose,
 } from "@/components/ui/dialog"
+import { Textarea } from '@/components/ui/textarea';
+import { ScrollArea } from '@/components/ui/scroll-area';
 
 type Video = {
   id: string;
   url: string;
-  title: string;
+  comments: string;
   thumbnail: string;
 };
 
 const mockVideos: Video[] = [
-  { id: '1', url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', title: 'Como Estruturar seu Lançamento de Infoproduto', thumbnail: 'https://img.youtube.com/vi/dQw4w9WgXcQ/hqdefault.jpg' },
-  { id: '2', url: 'https://www.youtube.com/watch?v=3JZ_D3ELwOQ', title: 'Marketing de Conteúdo para Iniciantes', thumbnail: 'https://img.youtube.com/vi/3JZ_D3ELwOQ/hqdefault.jpg' },
+  { id: '1', url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', comments: 'Comentário de exemplo para o primeiro vídeo. Este é um texto que simula os comentários que seriam colados da plataforma original.', thumbnail: 'https://img.youtube.com/vi/dQw4w9WgXcQ/hqdefault.jpg' },
+  { id: '2', url: 'https://www.youtube.com/watch?v=3JZ_D3ELwOQ', comments: 'Outro exemplo de comentário, desta vez para o segundo vídeo. O usuário pode colar textos longos aqui para análise posterior.', thumbnail: 'https://img.youtube.com/vi/3JZ_D3ELwOQ/hqdefault.jpg' },
 ];
 
 export default function VideosPage() {
   const [videos, setVideos] = useState<Video[]>(mockVideos);
-  const [currentVideo, setCurrentVideo] = useState({ title: '', url: '' });
+  const [currentVideo, setCurrentVideo] = useState({ url: '', comments: '' });
   const [editingId, setEditingId] = useState<string | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setCurrentVideo(prev => ({ ...prev, [name]: value }));
   };
 
   const handleSave = () => {
-    if (!currentVideo.title || !currentVideo.url) return;
+    if (!currentVideo.url) return;
 
     const thumbnail = getVideoThumbnail(currentVideo.url);
     if (editingId) {
@@ -57,7 +59,7 @@ export default function VideosPage() {
   
   const handleEdit = (video: Video) => {
     setEditingId(video.id);
-    setCurrentVideo({ title: video.title, url: video.url });
+    setCurrentVideo({ url: video.url, comments: video.comments });
     setIsModalOpen(true);
   };
   
@@ -67,7 +69,7 @@ export default function VideosPage() {
   
   const openModal = () => {
     setEditingId(null);
-    setCurrentVideo({ title: '', url: '' });
+    setCurrentVideo({ url: '', comments: '' });
     setIsModalOpen(true);
   };
   
@@ -81,35 +83,42 @@ export default function VideosPage() {
         <div>
           <h1 className="text-4xl font-headline tracking-tight">Galeria de Vídeos</h1>
           <p className="text-muted-foreground mt-2">
-            Salve e organize seus vídeos de referência do YouTube e Vimeo.
+            Salve e organize seus vídeos de referência com comentários.
           </p>
         </div>
         <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
             <DialogTrigger asChild>
                 <Button onClick={openModal}><Plus className="mr-2 h-4 w-4" /> Adicionar Vídeo</Button>
             </DialogTrigger>
-            <DialogContent>
+            <DialogContent className="sm:max-w-[625px]">
                 <DialogHeader>
                     <DialogTitle>{editingId ? 'Editar Vídeo' : 'Adicionar Novo Vídeo'}</DialogTitle>
                     <DialogDescription>
-                        Insira o título e o link do vídeo. A thumbnail será gerada automaticamente.
+                        Insira o link do vídeo e cole os comentários. A thumbnail será gerada automaticamente.
                     </DialogDescription>
                 </DialogHeader>
                 <div className="space-y-4 py-4">
                     <div>
-                        <Label htmlFor="title">Título do Vídeo</Label>
-                        <Input id="title" name="title" value={currentVideo.title} onChange={handleInputChange} placeholder="Ex: Tutorial de SEO para 2024" />
-                    </div>
-                    <div>
                         <Label htmlFor="url">Link do Vídeo (YouTube/Vimeo)</Label>
                         <Input id="url" name="url" value={currentVideo.url} onChange={handleInputChange} placeholder="https://www.youtube.com/watch?v=..." />
+                    </div>
+                    <div>
+                        <Label htmlFor="comments">Comentários</Label>
+                        <Textarea 
+                            id="comments" 
+                            name="comments" 
+                            value={currentVideo.comments} 
+                            onChange={handleInputChange} 
+                            placeholder="Cole os comentários do vídeo aqui..."
+                            rows={10}
+                        />
                     </div>
                 </div>
                 <DialogFooter>
                     <DialogClose asChild>
                       <Button variant="outline">Cancelar</Button>
                     </DialogClose>
-                    <Button onClick={handleSave}>
+                    <Button onClick={handleSave} disabled={!currentVideo.url}>
                         {editingId ? <Save className="mr-2 h-4 w-4" /> : <Plus className="mr-2 h-4 w-4" />}
                         {editingId ? 'Salvar Alterações' : 'Salvar Vídeo'}
                     </Button>
@@ -118,27 +127,29 @@ export default function VideosPage() {
         </Dialog>
       </header>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {videos.map((video) => (
           <Card key={video.id} className="overflow-hidden group flex flex-col shadow-lg hover:shadow-xl transition-shadow duration-300">
             <div className="relative">
               <Image
                 src={video.thumbnail}
-                alt={video.title}
+                alt="Video thumbnail"
                 width={480}
-                height={360}
+                height={270}
                 className="aspect-video object-cover w-full"
                 data-ai-hint="video thumbnail"
               />
-              <div className="absolute inset-0 bg-black/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                <a href={video.url} target="_blank" rel="noopener noreferrer" className="text-white p-2 bg-black/50 rounded-full">
-                    <ExternalLink className="h-8 w-8" />
+              <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                <a href={video.url} target="_blank" rel="noopener noreferrer" className="text-white p-3 bg-black/60 rounded-full hover:bg-black/80 transition-colors">
+                    <ExternalLink className="h-6 w-6" />
                 </a>
               </div>
             </div>
-            <CardHeader className="flex-1">
-              <CardTitle className="text-base leading-snug font-semibold">{video.title}</CardTitle>
-            </CardHeader>
+            <CardContent className="p-4 flex-1 flex flex-col">
+                <ScrollArea className="h-40 flex-1">
+                    <p className="text-sm text-muted-foreground whitespace-pre-wrap font-body pr-4">{video.comments || "Nenhum comentário adicionado."}</p>
+                </ScrollArea>
+            </CardContent>
             <CardFooter className="flex justify-end gap-1 p-2 bg-muted/50">
               <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleEdit(video)}>
                 <Edit className="h-4 w-4" />
@@ -154,7 +165,7 @@ export default function VideosPage() {
         
         {videos.length === 0 && (
             <div className="col-span-full text-center py-16 text-muted-foreground border-2 border-dashed rounded-lg">
-                <Video className="mx-auto h-12 w-12" />
+                <VideoIcon className="mx-auto h-12 w-12" />
                 <h3 className="mt-4 text-lg font-medium">Sua galeria de vídeos está vazia</h3>
                 <p className="mt-1 text-sm">Clique em "Adicionar Vídeo" para começar.</p>
             </div>
