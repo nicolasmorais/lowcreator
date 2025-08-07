@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
-import { Plus, Trash2, Edit, Save, Video as VideoIcon, ExternalLink } from 'lucide-react';
+import { Plus, Trash2, Edit, Save, Video as VideoIcon, ExternalLink, CheckCircle2 } from 'lucide-react';
 import { getVideoThumbnail } from '@/lib/utils';
 import {
   Dialog,
@@ -20,7 +20,7 @@ import {
   DialogClose,
 } from "@/components/ui/dialog"
 import { Textarea } from '@/components/ui/textarea';
-import { ScrollArea } from '@/components/ui/scroll-area';
+import { Badge } from '@/components/ui/badge';
 
 type Video = {
   id: string;
@@ -32,7 +32,7 @@ type Video = {
 
 const mockVideos: Video[] = [
   { id: '1', title: 'Rick Astley - Never Gonna Give You Up (Official Music Video)', url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', comments: 'Comentário de exemplo para o primeiro vídeo. Este é um texto que simula os comentários que seriam colados da plataforma original.', thumbnail: 'https://img.youtube.com/vi/dQw4w9WgXcQ/hqdefault.jpg' },
-  { id: '2', title: 'Vídeo Inspirador Sobre Criatividade', url: 'https://www.youtube.com/watch?v=3JZ_D3ELwOQ', comments: 'Outro exemplo de comentário, desta vez para o segundo vídeo. O usuário pode colar textos longos aqui para análise posterior.', thumbnail: 'https://img.youtube.com/vi/3JZ_D3ELwOQ/hqdefault.jpg' },
+  { id: '2', title: 'Vídeo Inspirador Sobre Criatividade', url: 'https://www.youtube.com/watch?v=3JZ_D3ELwOQ', comments: '', thumbnail: 'https://img.youtube.com/vi/3JZ_D3ELwOQ/hqdefault.jpg' },
 ];
 
 export default function VideosPage() {
@@ -153,12 +153,15 @@ export default function VideosPage() {
             <CardHeader className="p-4 pb-2">
                 <CardTitle className="text-base font-semibold leading-tight line-clamp-2" title={video.title}>{video.title}</CardTitle>
             </CardHeader>
-            <CardContent className="p-4 pt-2 flex-1 flex flex-col">
-                <ScrollArea className="h-28 flex-1">
-                    <p className="text-sm text-muted-foreground whitespace-pre-wrap font-body pr-4">{video.comments || "Nenhum comentário adicionado."}</p>
-                </ScrollArea>
+            <CardContent className="p-4 pt-2 flex-1">
+                {video.comments && (
+                    <Badge variant="secondary" className="bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-300 border-green-200 dark:border-green-700/60">
+                        <CheckCircle2 className="h-3.5 w-3.5 mr-1.5" />
+                        Comentários colados
+                    </Badge>
+                )}
             </CardContent>
-            <CardFooter className="flex justify-end gap-1 p-2 bg-muted/50">
+            <CardFooter className="flex justify-end gap-1 p-2 bg-muted/50 mt-auto">
               <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleEdit(video)}>
                 <Edit className="h-4 w-4" />
                 <span className="sr-only">Editar</span>
@@ -181,5 +184,4 @@ export default function VideosPage() {
       </div>
     </div>
   );
-
-    
+}
