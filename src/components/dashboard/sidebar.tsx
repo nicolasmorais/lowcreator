@@ -50,7 +50,7 @@ export function DashboardSidebar() {
                   className="justify-start"
                 >
                   <Link href={item.href}>
-                    <item.icon className="h-5 w-5" />
+                    <item.icon className="h-5 w-5" data-slot="icon" />
                     <span className="group-data-[collapsible=icon]:hidden">{item.label}</span>
                   </Link>
                 </SidebarMenuButton>
@@ -61,7 +61,7 @@ export function DashboardSidebar() {
       <SidebarFooter className='p-2'>
         <form action={logout} className="w-full">
             <Button variant="ghost" className="w-full justify-start text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground">
-                <LogOut className="mr-2 h-5 w-5" />
+                <LogOut className="mr-2 h-5 w-5" data-slot="icon" />
                 <span className="group-data-[collapsible=icon]:hidden">Sair</span>
             </Button>
         </form>
