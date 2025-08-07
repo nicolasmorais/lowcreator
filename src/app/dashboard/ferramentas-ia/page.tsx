@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -8,42 +9,11 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { ExternalLink, Bot, BrainCircuit, FileCode, Plus, Edit, Trash2, Save, MoreVertical } from "lucide-react";
-
-type Tool = {
-  id: string;
-  name: string;
-  description: string;
-  href: string;
-  icon: React.ReactNode;
-};
-
-const initialTools: Tool[] = [
-  {
-    id: '1',
-    name: "ChatGPT",
-    description: "Ideal para geração de texto, brainstorming e conversas complexas.",
-    href: "https://chat.openai.com/",
-    icon: <Bot className="h-8 w-8" />
-  },
-  {
-    id: '2',
-    name: "Claude.ai",
-    description: "Ótimo para análise de documentos, escrita criativa e sumarização.",
-    href: "https://claude.ai/",
-    icon: <BrainCircuit className="h-8 w-8" />
-  },
-  {
-    id: '3',
-    name: "DeepSeek",
-    description: "Plataforma de IA com foco em modelos de linguagem e código.",
-    href: "https://www.deepseek.com/",
-    icon: <FileCode className="h-8 w-8" />
-  },
-];
+import { ExternalLink, Bot, Plus, Edit, Trash2, Save, MoreVertical } from "lucide-react";
+import { useTools, type Tool } from '@/contexts/ToolsContext';
 
 export default function FerramentasIaPage() {
-  const [tools, setTools] = useState<Tool[]>(initialTools);
+  const { tools, addTool, updateTool, deleteTool } = useTools();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingTool, setEditingTool] = useState<Tool | null>(null);
   const [currentTool, setCurrentTool] = useState({ name: '', description: '', href: '' });
@@ -60,21 +30,18 @@ export default function FerramentasIaPage() {
   };
 
   const handleSave = () => {
+    if (!currentTool.name || !currentTool.href) return;
+
     if (editingTool) {
-      setTools(tools.map(t => t.id === editingTool.id ? { ...editingTool, ...currentTool } : t));
+      updateTool(editingTool.id, currentTool);
     } else {
-      const newTool: Tool = {
-        id: Date.now().toString(),
-        ...currentTool,
-        icon: <Bot className="h-8 w-8" /> 
-      };
-      setTools([...tools, newTool]);
+      addTool(currentTool);
     }
     setIsModalOpen(false);
   };
 
   const handleDelete = (id: string) => {
-    setTools(tools.filter(t => t.id !== id));
+    deleteTool(id);
   };
   
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
