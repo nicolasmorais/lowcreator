@@ -185,25 +185,25 @@ export default function PromptsPage() {
         </Dialog>
       </header>
       
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
         {promptsByTool.map(tool => (
-            <div key={tool.id} className="flex flex-col gap-4">
-                <div className="flex items-center gap-3">
-                    <div className="mx-auto bg-primary/10 text-primary p-2 rounded-full w-fit">
+            <Card key={tool.id} className="flex flex-col gap-4 shadow-md">
+                <CardHeader className="flex-row items-center gap-4 space-y-0">
+                    <div className="bg-primary/10 text-primary p-2 rounded-full w-fit">
                         {tool.icon}
                     </div>
-                    <h2 className="text-2xl font-headline">{tool.name}</h2>
-                </div>
-                <div className="space-y-4 pt-4 border-t">
+                    <CardTitle className="text-2xl font-headline">{tool.name}</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4 pt-0">
                     {tool.prompts.length > 0 ? (
                         tool.prompts.map((p) => (
-                          <Card key={p.id} className="shadow-sm">
-                              <CardHeader>
+                          <Card key={p.id} className="shadow-sm bg-card">
+                              <CardHeader className="p-3">
                                 <div className="flex justify-between items-start">
-                                  <CardTitle className="text-xl">{p.name}</CardTitle>
+                                  <CardTitle className="text-base font-semibold">{p.name}</CardTitle>
                                    <DropdownMenu>
                                     <DropdownMenuTrigger asChild>
-                                      <Button variant="ghost" size="icon" className="h-8 w-8 -mt-2 -mr-2">
+                                      <Button variant="ghost" size="icon" className="h-7 w-7 -mt-1 -mr-1">
                                         <MoreVertical className="h-4 w-4" />
                                         <span className="sr-only">Opções</span>
                                       </Button>
@@ -221,13 +221,13 @@ export default function PromptsPage() {
                                   </DropdownMenu>
                                 </div>
                               </CardHeader>
-                              <CardContent>
-                                  <pre className="whitespace-pre-wrap font-code text-sm text-foreground bg-muted/50 p-4 rounded-md">{p.prompt}</pre>
+                              <CardContent className="p-3 pt-0">
+                                  <pre className="whitespace-pre-wrap font-code text-xs text-foreground bg-muted/50 p-3 rounded-md">{p.prompt}</pre>
                               </CardContent>
-                              <CardFooter className="flex justify-end">
-                                  <Button variant="outline" onClick={() => handleCopy(p.prompt)}>
-                                      <Copy className="mr-2 h-4 w-4" />
-                                      Copiar Prompt
+                              <CardFooter className="p-3 pt-0 flex justify-end">
+                                  <Button variant="outline" size="sm" onClick={() => handleCopy(p.prompt)}>
+                                      <Copy className="mr-2 h-3.5 w-3.5" />
+                                      Copiar
                                   </Button>
                               </CardFooter>
                           </Card>
@@ -235,11 +235,11 @@ export default function PromptsPage() {
                     ) : (
                       <div className="text-center py-10 text-muted-foreground border-2 border-dashed rounded-lg">
                            <Bot className="mx-auto h-8 w-8" />
-                           <p className="mt-2 text-sm">Nenhum prompt salvo.</p>
+                           <p className="mt-2 text-sm">Nenhum prompt salvo para esta IA.</p>
                       </div>
                     )}
-                </div>
-            </div>
+                </CardContent>
+            </Card>
         ))}
         </div>
          {prompts.length === 0 && (
@@ -248,10 +248,10 @@ export default function PromptsPage() {
             <p className="text-sm">Clique em "Novo Prompt" para adicionar seu primeiro prompt.</p>
           </div>
         )}
-         {prompts.length > 0 && promptsByTool.length === 0 && (
+         {prompts.length > 0 && promptsByTool.filter(t => t.prompts.length > 0).length === 0 && (
             <div className="text-center py-16 text-muted-foreground border-2 border-dashed rounded-lg mt-4">
-                <p className="text-lg font-medium">Nenhuma ferramenta de IA encontrada.</p>
-                <p className="text-sm">Cadastre uma ferramenta na página "Ferramentas de IA" para associar seus prompts.</p>
+                <p className="text-lg font-medium">Nenhum prompt associado.</p>
+                <p className="text-sm">Associe seus prompts a uma ferramenta de IA para vê-los aqui ou cadastre uma nova ferramenta na página "Ferramentas de IA".</p>
             </div>
         )}
     </div>
