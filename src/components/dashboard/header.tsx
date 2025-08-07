@@ -19,7 +19,7 @@ export function DashboardHeader() {
   const { toggleSidebar, isMobile } = useSidebar();
 
   return (
-    <header className="flex h-16 items-center justify-between border-b bg-card px-4 md:px-8 sticky top-0 z-10">
+    <header className="flex h-16 items-center justify-between border-b bg-card px-4 md:px-8 sticky top-0 z-10 md:w-[calc(100vw-var(--sidebar-width))] group-data-[collapsible=icon]:md:w-[calc(100vw-var(--sidebar-width-icon))] transition-[width] duration-200 ease-linear">
       <div className="flex items-center gap-4">
         {isMobile && (
           <Button variant="outline" size="icon" onClick={toggleSidebar}>

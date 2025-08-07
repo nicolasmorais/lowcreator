@@ -10,7 +10,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
     <SidebarProvider>
       <div className="flex min-h-screen">
           <DashboardSidebar />
-          <main className="flex-1 flex flex-col">
+          <main className="flex-1 flex flex-col group/main">
             <DashboardHeader />
             <div className="flex-1 p-4 md:p-8 lg:p-10 overflow-auto">
               {children}
