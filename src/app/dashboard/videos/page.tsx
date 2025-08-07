@@ -177,40 +177,45 @@ export default function VideosPage() {
             <CardHeader className="p-4 pb-2">
                 <CardTitle className="text-base font-semibold leading-tight line-clamp-2" title={video.title}>{video.title}</CardTitle>
             </CardHeader>
-            <CardContent className="p-4 pt-2 flex-1">
-              <a href={video.url} target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground hover:text-primary hover:underline truncate block">
-                {video.url}
-              </a>
+            <CardContent className="p-4 pt-2 flex-1 space-y-4">
+                <div className="space-y-1">
+                    <div className="flex justify-between items-center">
+                        <a href={video.url} target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground hover:text-primary hover:underline truncate block pr-2">
+                            {video.url}
+                        </a>
+                        <Button variant="ghost" size="icon" className="h-7 w-7 flex-shrink-0" onClick={() => handleCopy(video.url, 'URL')}>
+                            <Copy className="h-3.5 w-3.5" />
+                            <span className="sr-only">Copiar URL</span>
+                        </Button>
+                    </div>
+                </div>
+
               {video.subtitles && (
-                  <div className="mt-4">
-                    <Label className="text-xs font-semibold text-muted-foreground">Legendas</Label>
-                    <pre className="mt-1 whitespace-pre-wrap font-code text-xs text-foreground bg-muted/50 p-3 rounded-md h-24 overflow-y-auto">{video.subtitles}</pre>
+                  <div className="space-y-1">
+                    <div className="flex justify-between items-center">
+                        <Label className="text-xs font-semibold text-muted-foreground">Legendas</Label>
+                        <Button variant="ghost" size="icon" className="h-7 w-7 flex-shrink-0" onClick={() => handleCopy(video.subtitles, 'Legendas')}>
+                            <Copy className="h-3.5 w-3.5" />
+                            <span className="sr-only">Copiar Legendas</span>
+                        </Button>
+                    </div>
+                    <pre className="whitespace-pre-wrap font-code text-xs text-foreground bg-muted/50 p-2 rounded-md h-24 overflow-y-auto">{video.subtitles}</pre>
                   </div>
               )}
               {video.comments && (
-                  <div className="mt-4">
-                    <Label className="text-xs font-semibold text-muted-foreground">Comentários</Label>
-                    <pre className="mt-1 whitespace-pre-wrap font-code text-xs text-foreground bg-muted/50 p-3 rounded-md h-24 overflow-y-auto">{video.comments}</pre>
+                  <div className="space-y-1">
+                    <div className="flex justify-between items-center">
+                        <Label className="text-xs font-semibold text-muted-foreground">Comentários</Label>
+                        <Button variant="ghost" size="icon" className="h-7 w-7 flex-shrink-0" onClick={() => handleCopy(video.comments, 'Comentários')}>
+                            <Copy className="h-3.5 w-3.5" />
+                            <span className="sr-only">Copiar Comentários</span>
+                        </Button>
+                    </div>
+                    <pre className="whitespace-pre-wrap font-code text-xs text-foreground bg-muted/50 p-2 rounded-md h-24 overflow-y-auto">{video.comments}</pre>
                   </div>
               )}
             </CardContent>
             <CardFooter className="flex justify-end gap-1 p-2 bg-muted/50 mt-auto">
-               <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleCopy(video.url, 'URL')}>
-                  <Copy className="h-4 w-4" />
-                  <span className="sr-only">Copiar URL</span>
-                </Button>
-               {video.subtitles && (
-                  <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleCopy(video.subtitles, 'Legendas')}>
-                    <Copy className="h-4 w-4" />
-                    <span className="sr-only">Copiar Legendas</span>
-                  </Button>
-                )}
-               {video.comments && (
-                  <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleCopy(video.comments, 'Comentários')}>
-                    <Copy className="h-4 w-4" />
-                    <span className="sr-only">Copiar Comentários</span>
-                  </Button>
-                )}
               <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleEdit(video)}>
                 <Edit className="h-4 w-4" />
                 <span className="sr-only">Editar</span>
