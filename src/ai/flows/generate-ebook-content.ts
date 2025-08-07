@@ -33,7 +33,27 @@ const prompt = ai.definePrompt({
   name: 'generateEbookPrompt',
   input: {schema: GenerateEbookInputSchema},
   output: {schema: GenerateEbookOutputSchema},
-  prompt: `You are an expert ebook writer. Generate content for an ebook based on the following description:\n\nDescription: {{{description}}}`,
+  prompt: `Com base no tema abaixo, crie um ebook completo com estilo envolvente, emojis, formatação clara e estrutura organizada. O conteúdo deve ser gerado em formato de texto, pronto para ser copiado e colado, sem exportações.
+
+🧠 Regras:
+- Escreva como um especialista em infoprodutos digitais.
+- Use títulos e subtítulos destacados.
+- Separe os parágrafos em blocos curtos (máximo 4 linhas).
+- Utilize listas com bullets quando necessário.
+- Use emojis para destacar ideias importantes e deixar o texto mais leve (ex: ✅, 💡, 🔥, 📌).
+- Não inclua capa, sumário ou links externos.
+- Gere somente texto com foco direto no conteúdo.
+
+📘 Estrutura:
+1. Título do Ebook (criativo, direto, com emoji)
+2. Introdução (apresente o problema/desejo e gere curiosidade)
+3. Desenvolvimento (3 a 5 capítulos com dicas, ideias ou passos)
+4. Conclusão (resumo + chamada para ação)
+5. Frase final inspiradora (com emoji)
+
+🎯 Tema do ebook:
+{{{description}}}
+`,
 });
 
 const generateEbookFlow = ai.defineFlow(

@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState } from 'react';
@@ -11,6 +10,7 @@ import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { AlertCircle, Copy, Loader2, Sparkles } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { ScrollArea } from '@/components/ui/scroll-area';
 
 const initialState = {
   success: false,
@@ -96,21 +96,23 @@ export default function EbookGeneratorPage() {
       
       {state.success && state.data?.content && (
         <Card className="shadow-lg animate-in fade-in-50">
-          <CardHeader className="flex flex-row items-center justify-between">
-            <div>
+          <CardHeader>
               <CardTitle>Conteúdo Gerado</CardTitle>
-              <CardDescription>Revise e edite o conteúdo conforme necessário.</CardDescription>
-            </div>
-            <Button variant="outline" size="icon" onClick={handleCopyToClipboard}>
-              <Copy className="h-4 w-4" />
-              <span className="sr-only">Copiar conteúdo</span>
-            </Button>
+              <CardDescription>Revise e copie o conteúdo abaixo.</CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="prose prose-sm dark:prose-invert max-w-none p-4 bg-muted/50 rounded-md whitespace-pre-wrap font-body">
-              {state.data.content}
-            </div>
+            <ScrollArea className="h-[400px] w-full rounded-md border p-4 bg-muted/50">
+                <pre className="whitespace-pre-wrap font-body text-base">
+                {state.data.content}
+                </pre>
+            </ScrollArea>
           </CardContent>
+          <CardFooter className="flex justify-end">
+             <Button variant="outline" onClick={handleCopyToClipboard}>
+              <Copy className="mr-2 h-4 w-4" />
+              Copiar Texto
+            </Button>
+          </CardFooter>
         </Card>
       )}
     </div>
