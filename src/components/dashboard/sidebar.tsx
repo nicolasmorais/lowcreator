@@ -43,17 +43,14 @@ export function DashboardSidebar() {
         <SidebarMenu>
           {menuItems.map((item) => (
             <SidebarMenuItem key={item.href}>
-              <Link href={item.href} passHref>
+              <Link href={item.href}>
                 <SidebarMenuButton
-                  asChild
                   isActive={pathname === item.href}
                   tooltip={{ children: item.label, side: "right", align: "center" }}
                   className="justify-start"
                 >
-                  <>
                     <item.icon className="h-5 w-5" />
                     <span className="group-data-[collapsible=icon]:hidden">{item.label}</span>
-                  </>
                 </SidebarMenuButton>
               </Link>
             </SidebarMenuItem>
