@@ -24,19 +24,20 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 
 type Video = {
   id: string;
+  title: string;
   url: string;
   comments: string;
   thumbnail: string;
 };
 
 const mockVideos: Video[] = [
-  { id: '1', url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', comments: 'Comentário de exemplo para o primeiro vídeo. Este é um texto que simula os comentários que seriam colados da plataforma original.', thumbnail: 'https://img.youtube.com/vi/dQw4w9WgXcQ/hqdefault.jpg' },
-  { id: '2', url: 'https://www.youtube.com/watch?v=3JZ_D3ELwOQ', comments: 'Outro exemplo de comentário, desta vez para o segundo vídeo. O usuário pode colar textos longos aqui para análise posterior.', thumbnail: 'https://img.youtube.com/vi/3JZ_D3ELwOQ/hqdefault.jpg' },
+  { id: '1', title: 'Rick Astley - Never Gonna Give You Up (Official Music Video)', url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', comments: 'Comentário de exemplo para o primeiro vídeo. Este é um texto que simula os comentários que seriam colados da plataforma original.', thumbnail: 'https://img.youtube.com/vi/dQw4w9WgXcQ/hqdefault.jpg' },
+  { id: '2', title: 'Vídeo Inspirador Sobre Criatividade', url: 'https://www.youtube.com/watch?v=3JZ_D3ELwOQ', comments: 'Outro exemplo de comentário, desta vez para o segundo vídeo. O usuário pode colar textos longos aqui para análise posterior.', thumbnail: 'https://img.youtube.com/vi/3JZ_D3ELwOQ/hqdefault.jpg' },
 ];
 
 export default function VideosPage() {
   const [videos, setVideos] = useState<Video[]>(mockVideos);
-  const [currentVideo, setCurrentVideo] = useState({ url: '', comments: '' });
+  const [currentVideo, setCurrentVideo] = useState({ title: '', url: '', comments: '' });
   const [editingId, setEditingId] = useState<string | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -46,7 +47,7 @@ export default function VideosPage() {
   };
 
   const handleSave = () => {
-    if (!currentVideo.url) return;
+    if (!currentVideo.url || !currentVideo.title) return;
 
     const thumbnail = getVideoThumbnail(currentVideo.url);
     if (editingId) {
@@ -59,7 +60,7 @@ export default function VideosPage() {
   
   const handleEdit = (video: Video) => {
     setEditingId(video.id);
-    setCurrentVideo({ url: video.url, comments: video.comments });
+    setCurrentVideo({ title: video.title, url: video.url, comments: video.comments });
     setIsModalOpen(true);
   };
   
@@ -69,7 +70,7 @@ export default function VideosPage() {
   
   const openModal = () => {
     setEditingId(null);
-    setCurrentVideo({ url: '', comments: '' });
+    setCurrentVideo({ title: '', url: '', comments: '' });
     setIsModalOpen(true);
   };
   
@@ -83,7 +84,7 @@ export default function VideosPage() {
         <div>
           <h1 className="text-4xl font-headline tracking-tight">Galeria de Vídeos</h1>
           <p className="text-muted-foreground mt-2">
-            Salve e organize seus vídeos de referência com comentários.
+            Salve e organize seus vídeos de referência com títulos e comentários.
           </p>
         </div>
         <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
@@ -94,10 +95,14 @@ export default function VideosPage() {
                 <DialogHeader>
                     <DialogTitle>{editingId ? 'Editar Vídeo' : 'Adicionar Novo Vídeo'}</DialogTitle>
                     <DialogDescription>
-                        Insira o link do vídeo e cole os comentários. A thumbnail será gerada automaticamente.
+                        Insira o título, o link do vídeo e cole os comentários. A thumbnail será gerada automaticamente.
                     </DialogDescription>
                 </DialogHeader>
                 <div className="space-y-4 py-4">
+                    <div>
+                        <Label htmlFor="title">Título do Vídeo</Label>
+                        <Input id="title" name="title" value={currentVideo.title} onChange={handleInputChange} placeholder="Ex: Como criar um produto digital do zero" />
+                    </div>
                     <div>
                         <Label htmlFor="url">Link do Vídeo (YouTube/Vimeo)</Label>
                         <Input id="url" name="url" value={currentVideo.url} onChange={handleInputChange} placeholder="https://www.youtube.com/watch?v=..." />
@@ -118,7 +123,7 @@ export default function VideosPage() {
                     <DialogClose asChild>
                       <Button variant="outline">Cancelar</Button>
                     </DialogClose>
-                    <Button onClick={handleSave} disabled={!currentVideo.url}>
+                    <Button onClick={handleSave} disabled={!currentVideo.url || !currentVideo.title}>
                         {editingId ? <Save className="mr-2 h-4 w-4" /> : <Plus className="mr-2 h-4 w-4" />}
                         {editingId ? 'Salvar Alterações' : 'Salvar Vídeo'}
                     </Button>
@@ -133,7 +138,7 @@ export default function VideosPage() {
             <div className="relative">
               <Image
                 src={video.thumbnail}
-                alt="Video thumbnail"
+                alt={video.title}
                 width={480}
                 height={270}
                 className="aspect-video object-cover w-full"
@@ -145,8 +150,11 @@ export default function VideosPage() {
                 </a>
               </div>
             </div>
-            <CardContent className="p-4 flex-1 flex flex-col">
-                <ScrollArea className="h-40 flex-1">
+            <CardHeader className="p-4 pb-2">
+                <CardTitle className="text-base font-semibold leading-tight line-clamp-2">{video.title}</CardTitle>
+            </CardHeader>
+            <CardContent className="p-4 pt-2 flex-1 flex flex-col">
+                <ScrollArea className="h-28 flex-1">
                     <p className="text-sm text-muted-foreground whitespace-pre-wrap font-body pr-4">{video.comments || "Nenhum comentário adicionado."}</p>
                 </ScrollArea>
             </CardContent>
@@ -174,3 +182,5 @@ export default function VideosPage() {
     </div>
   );
 }
+
+    
