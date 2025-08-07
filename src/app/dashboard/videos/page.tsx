@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
-import { Plus, Trash2, Edit, Save, Video as VideoIcon, ExternalLink, CheckCircle2 } from 'lucide-react';
+import { Plus, Trash2, Edit, Save, Video as VideoIcon, ExternalLink, Copy } from 'lucide-react';
 import { getVideoThumbnail } from '@/lib/utils';
 import {
   Dialog,
@@ -20,7 +20,7 @@ import {
   DialogClose,
 } from "@/components/ui/dialog"
 import { Textarea } from '@/components/ui/textarea';
-import { Badge } from '@/components/ui/badge';
+import { useToast } from '@/hooks/use-toast';
 
 type Video = {
   id: string;
@@ -40,6 +40,7 @@ export default function VideosPage() {
   const [currentVideo, setCurrentVideo] = useState({ title: '', url: '', comments: '' });
   const [editingId, setEditingId] = useState<string | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const { toast } = useToast();
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -52,8 +53,10 @@ export default function VideosPage() {
     const thumbnail = getVideoThumbnail(currentVideo.url);
     if (editingId) {
       setVideos(videos.map(v => v.id === editingId ? { ...v, ...currentVideo, thumbnail } : v));
+      toast({ title: 'Sucesso!', description: 'Vídeo atualizado.' });
     } else {
       setVideos([{ id: Date.now().toString(), ...currentVideo, thumbnail }, ...videos]);
+      toast({ title: 'Sucesso!', description: 'Novo vídeo salvo.' });
     }
     closeModal();
   };
@@ -66,6 +69,7 @@ export default function VideosPage() {
   
   const handleDelete = (id: string) => {
     setVideos(videos.filter(v => v.id !== id));
+    toast({ variant: 'destructive', title: 'Excluído!', description: 'O vídeo foi removido.' });
   };
   
   const openModal = () => {
@@ -77,6 +81,14 @@ export default function VideosPage() {
   const closeModal = () => {
     setIsModalOpen(false);
   }
+  
+  const handleCopy = (text: string, type: 'URL' | 'Comentários') => {
+    navigator.clipboard.writeText(text);
+    toast({
+      title: `${type} copiado(s)!`,
+      description: `O conteúdo foi copiado para a área de transferência.`,
+    });
+  };
 
   return (
     <div className="space-y-8">
@@ -108,7 +120,7 @@ export default function VideosPage() {
                         <Input id="url" name="url" value={currentVideo.url} onChange={handleInputChange} placeholder="https://www.youtube.com/watch?v=..." />
                     </div>
                     <div>
-                        <Label htmlFor="comments">Comentários</Label>
+                        <Label htmlFor="comments">Comentários / Legenda</Label>
                         <Textarea 
                             id="comments" 
                             name="comments" 
@@ -135,13 +147,13 @@ export default function VideosPage() {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
         {videos.map((video) => (
           <Card key={video.id} className="overflow-hidden group flex flex-col shadow-lg hover:shadow-xl transition-shadow duration-300">
-            <div className="relative">
+             <div className="relative">
               <a href={video.url} target="_blank" rel="noopener noreferrer" className="block">
                 <Image
                   src={video.thumbnail}
                   alt={video.title}
-                  width={300}
-                  height={169}
+                  width={480}
+                  height={270}
                   className="aspect-video object-cover w-full"
                   data-ai-hint="video thumbnail"
                 />
@@ -154,14 +166,27 @@ export default function VideosPage() {
                 <CardTitle className="text-base font-semibold leading-tight line-clamp-2" title={video.title}>{video.title}</CardTitle>
             </CardHeader>
             <CardContent className="p-4 pt-2 flex-1">
-                {video.comments && (
-                    <Badge variant="secondary" className="bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-300 border-green-200 dark:border-green-700/60">
-                        <CheckCircle2 className="h-3.5 w-3.5 mr-1.5" />
-                        Comentários colados
-                    </Badge>
+              <a href={video.url} target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground hover:text-primary hover:underline truncate block">
+                {video.url}
+              </a>
+              {video.comments && (
+                  <div className="mt-4">
+                    <Label className="text-xs font-semibold text-muted-foreground">Comentários / Legenda</Label>
+                    <pre className="mt-1 whitespace-pre-wrap font-code text-xs text-foreground bg-muted/50 p-3 rounded-md h-24 overflow-y-auto">{video.comments}</pre>
+                  </div>
                 )}
             </CardContent>
             <CardFooter className="flex justify-end gap-1 p-2 bg-muted/50 mt-auto">
+               <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleCopy(video.url, 'URL')}>
+                  <Copy className="h-4 w-4" />
+                  <span className="sr-only">Copiar URL</span>
+                </Button>
+               {video.comments && (
+                  <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleCopy(video.comments, 'Comentários')}>
+                    <Copy className="h-4 w-4" />
+                    <span className="sr-only">Copiar Comentários</span>
+                  </Button>
+                )}
               <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleEdit(video)}>
                 <Edit className="h-4 w-4" />
                 <span className="sr-only">Editar</span>
@@ -185,3 +210,5 @@ export default function VideosPage() {
     </div>
   );
 }
+
+    
