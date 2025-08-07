@@ -27,17 +27,18 @@ type Video = {
   title: string;
   url: string;
   comments: string;
+  subtitles: string;
   thumbnail: string;
 };
 
 const mockVideos: Video[] = [
-  { id: '1', title: 'Rick Astley - Never Gonna Give You Up (Official Music Video)', url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', comments: 'Comentário de exemplo para o primeiro vídeo. Este é um texto que simula os comentários que seriam colados da plataforma original.', thumbnail: 'https://img.youtube.com/vi/dQw4w9WgXcQ/hqdefault.jpg' },
-  { id: '2', title: 'Vídeo Inspirador Sobre Criatividade', url: 'https://www.youtube.com/watch?v=3JZ_D3ELwOQ', comments: '', thumbnail: 'https://img.youtube.com/vi/3JZ_D3ELwOQ/hqdefault.jpg' },
+  { id: '1', title: 'Rick Astley - Never Gonna Give You Up (Official Music Video)', url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', comments: 'Comentário de exemplo para o primeiro vídeo. Este é um texto que simula os comentários que seriam colados da plataforma original.', subtitles: 'Exemplo de legenda para o vídeo.', thumbnail: 'https://img.youtube.com/vi/dQw4w9WgXcQ/hqdefault.jpg' },
+  { id: '2', title: 'Vídeo Inspirador Sobre Criatividade', url: 'https://www.youtube.com/watch?v=3JZ_D3ELwOQ', comments: '', subtitles: '', thumbnail: 'https://img.youtube.com/vi/3JZ_D3ELwOQ/hqdefault.jpg' },
 ];
 
 export default function VideosPage() {
   const [videos, setVideos] = useState<Video[]>(mockVideos);
-  const [currentVideo, setCurrentVideo] = useState({ title: '', url: '', comments: '' });
+  const [currentVideo, setCurrentVideo] = useState({ title: '', url: '', comments: '', subtitles: '' });
   const [editingId, setEditingId] = useState<string | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const { toast } = useToast();
@@ -63,7 +64,7 @@ export default function VideosPage() {
   
   const handleEdit = (video: Video) => {
     setEditingId(video.id);
-    setCurrentVideo({ title: video.title, url: video.url, comments: video.comments });
+    setCurrentVideo({ title: video.title, url: video.url, comments: video.comments, subtitles: video.subtitles });
     setIsModalOpen(true);
   };
   
@@ -74,7 +75,7 @@ export default function VideosPage() {
   
   const openModal = () => {
     setEditingId(null);
-    setCurrentVideo({ title: '', url: '', comments: '' });
+    setCurrentVideo({ title: '', url: '', comments: '', subtitles: '' });
     setIsModalOpen(true);
   };
   
@@ -82,7 +83,7 @@ export default function VideosPage() {
     setIsModalOpen(false);
   }
   
-  const handleCopy = (text: string, type: 'URL' | 'Comentários') => {
+  const handleCopy = (text: string, type: string) => {
     navigator.clipboard.writeText(text);
     toast({
       title: `${type} copiado(s)!`,
@@ -120,14 +121,25 @@ export default function VideosPage() {
                         <Input id="url" name="url" value={currentVideo.url} onChange={handleInputChange} placeholder="https://www.youtube.com/watch?v=..." />
                     </div>
                     <div>
-                        <Label htmlFor="comments">Comentários / Legenda</Label>
+                        <Label htmlFor="subtitles">Legendas</Label>
+                        <Textarea 
+                            id="subtitles" 
+                            name="subtitles" 
+                            value={currentVideo.subtitles} 
+                            onChange={handleInputChange} 
+                            placeholder="Cole as legendas do vídeo aqui..."
+                            rows={8}
+                        />
+                    </div>
+                    <div>
+                        <Label htmlFor="comments">Comentários</Label>
                         <Textarea 
                             id="comments" 
                             name="comments" 
                             value={currentVideo.comments} 
                             onChange={handleInputChange} 
                             placeholder="Cole os comentários do vídeo aqui..."
-                            rows={10}
+                            rows={8}
                         />
                     </div>
                 </div>
@@ -169,18 +181,30 @@ export default function VideosPage() {
               <a href={video.url} target="_blank" rel="noopener noreferrer" className="text-xs text-muted-foreground hover:text-primary hover:underline truncate block">
                 {video.url}
               </a>
+              {video.subtitles && (
+                  <div className="mt-4">
+                    <Label className="text-xs font-semibold text-muted-foreground">Legendas</Label>
+                    <pre className="mt-1 whitespace-pre-wrap font-code text-xs text-foreground bg-muted/50 p-3 rounded-md h-24 overflow-y-auto">{video.subtitles}</pre>
+                  </div>
+              )}
               {video.comments && (
                   <div className="mt-4">
-                    <Label className="text-xs font-semibold text-muted-foreground">Comentários / Legenda</Label>
+                    <Label className="text-xs font-semibold text-muted-foreground">Comentários</Label>
                     <pre className="mt-1 whitespace-pre-wrap font-code text-xs text-foreground bg-muted/50 p-3 rounded-md h-24 overflow-y-auto">{video.comments}</pre>
                   </div>
-                )}
+              )}
             </CardContent>
             <CardFooter className="flex justify-end gap-1 p-2 bg-muted/50 mt-auto">
                <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleCopy(video.url, 'URL')}>
                   <Copy className="h-4 w-4" />
                   <span className="sr-only">Copiar URL</span>
                 </Button>
+               {video.subtitles && (
+                  <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleCopy(video.subtitles, 'Legendas')}>
+                    <Copy className="h-4 w-4" />
+                    <span className="sr-only">Copiar Legendas</span>
+                  </Button>
+                )}
                {video.comments && (
                   <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleCopy(video.comments, 'Comentários')}>
                     <Copy className="h-4 w-4" />
@@ -210,5 +234,3 @@ export default function VideosPage() {
     </div>
   );
 }
-
-    
