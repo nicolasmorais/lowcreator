@@ -153,7 +153,7 @@ export default function FerramentasIaPage() {
                         </a>
                     </Button>
                 </CardFooter>
-                 <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                 <div className="absolute top-2 right-2 transition-opacity">
                     <DropdownMenu>
                       <DropdownMenuTrigger asChild>
                         <Button variant="ghost" size="icon" className="h-8 w-8">
