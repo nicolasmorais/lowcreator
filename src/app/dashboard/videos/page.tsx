@@ -132,26 +132,26 @@ export default function VideosPage() {
         </Dialog>
       </header>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
         {videos.map((video) => (
           <Card key={video.id} className="overflow-hidden group flex flex-col shadow-lg hover:shadow-xl transition-shadow duration-300">
             <div className="relative">
-              <Image
-                src={video.thumbnail}
-                alt={video.title}
-                width={480}
-                height={270}
-                className="aspect-video object-cover w-full"
-                data-ai-hint="video thumbnail"
-              />
-              <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                <a href={video.url} target="_blank" rel="noopener noreferrer" className="text-white p-3 bg-black/60 rounded-full hover:bg-black/80 transition-colors">
-                    <ExternalLink className="h-6 w-6" />
-                </a>
-              </div>
+              <a href={video.url} target="_blank" rel="noopener noreferrer" className="block">
+                <Image
+                  src={video.thumbnail}
+                  alt={video.title}
+                  width={300}
+                  height={169}
+                  className="aspect-video object-cover w-full"
+                  data-ai-hint="video thumbnail"
+                />
+                 <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <ExternalLink className="h-8 w-8 text-white" />
+                </div>
+              </a>
             </div>
             <CardHeader className="p-4 pb-2">
-                <CardTitle className="text-base font-semibold leading-tight line-clamp-2">{video.title}</CardTitle>
+                <CardTitle className="text-base font-semibold leading-tight line-clamp-2" title={video.title}>{video.title}</CardTitle>
             </CardHeader>
             <CardContent className="p-4 pt-2 flex-1 flex flex-col">
                 <ScrollArea className="h-28 flex-1">
@@ -181,6 +181,5 @@ export default function VideosPage() {
       </div>
     </div>
   );
-}
 
     
