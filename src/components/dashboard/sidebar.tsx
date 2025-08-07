@@ -12,14 +12,13 @@ import {
   SidebarMenuButton,
   SidebarFooter
 } from '@/components/ui/sidebar';
-import { LayoutGrid, Lightbulb, BookOpen, FileCode, Video, Terminal, LogOut, Package } from 'lucide-react';
+import { LayoutGrid, Lightbulb, FileCode, Video, Terminal, LogOut, Package } from 'lucide-react';
 import { Button } from '../ui/button';
 import { logout } from '@/app/actions';
 
 const menuItems = [
   { href: '/dashboard/ferramentas-ia', label: 'Ferramentas de IA', icon: LayoutGrid },
   { href: '/dashboard/ideias', label: 'Notas de Ideias', icon: Lightbulb },
-  { href: '/dashboard/ebook', label: 'Gerador de Ebooks', icon: BookOpen },
   { href: '/dashboard/prompts', label: 'Prompts', icon: FileCode },
   { href: '/dashboard/videos', label: 'Galeria de Vídeos', icon: Video },
   { href: '/dashboard/produtos-prontos', label: 'Produtos Prontos', icon: Package },
