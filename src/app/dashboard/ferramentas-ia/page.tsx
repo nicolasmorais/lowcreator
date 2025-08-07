@@ -17,9 +17,9 @@ const tools = [
     icon: <BrainCircuit className="h-8 w-8" />
   },
   {
-    name: "InVideo AI",
-    description: "Crie vídeos a partir de comandos de texto de forma rápida e intuitiva.",
-    href: "https://invideo.io/ai/",
+    name: "DeepSake",
+    description: "Crie vídeos de deepfake para entretenimento e conteúdo viral.",
+    href: "https://deepsake.com/",
     icon: <Clapperboard className="h-8 w-8" />
   },
 ]
