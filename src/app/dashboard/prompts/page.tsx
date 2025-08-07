@@ -7,7 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
-import { Plus, Trash2, Edit, Save, Copy, MoreVertical } from 'lucide-react';
+import { Plus, Trash2, Edit, Save, Copy, MoreVertical, Bot } from 'lucide-react';
 import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -35,7 +35,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { useTools } from '@/contexts/ToolsContext';
 
 
@@ -112,7 +111,7 @@ export default function PromptsPage() {
     return tools.map(tool => ({
       ...tool,
       prompts: prompts.filter(p => p.toolId === tool.id)
-    })).filter(tool => tool.prompts.length > 0 || tools.length > 0);
+    }));
   }, [prompts, tools]);
 
   return (
@@ -186,15 +185,16 @@ export default function PromptsPage() {
         </Dialog>
       </header>
       
-      <Tabs defaultValue={promptsByTool.length > 0 ? promptsByTool[0]?.id : "none"} className="w-full">
-        <TabsList className="grid w-full grid-cols-3">
-            {promptsByTool.map(tool => (
-                <TabsTrigger key={tool.id} value={tool.id}>{tool.name}</TabsTrigger>
-            ))}
-        </TabsList>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {promptsByTool.map(tool => (
-            <TabsContent key={tool.id} value={tool.id}>
-                <div className="space-y-4 pt-4">
+            <div key={tool.id} className="flex flex-col gap-4">
+                <div className="flex items-center gap-3">
+                    <div className="mx-auto bg-primary/10 text-primary p-2 rounded-full w-fit">
+                        {tool.icon}
+                    </div>
+                    <h2 className="text-2xl font-headline">{tool.name}</h2>
+                </div>
+                <div className="space-y-4 pt-4 border-t">
                     {tool.prompts.length > 0 ? (
                         tool.prompts.map((p) => (
                           <Card key={p.id} className="shadow-sm">
@@ -234,17 +234,18 @@ export default function PromptsPage() {
                         ))
                     ) : (
                       <div className="text-center py-10 text-muted-foreground border-2 border-dashed rounded-lg">
-                          <p>Nenhum prompt salvo para esta IA ainda.</p>
-                          <p className="text-sm">Use o formulário acima para adicionar um prompt.</p>
+                           <Bot className="mx-auto h-8 w-8" />
+                           <p className="mt-2 text-sm">Nenhum prompt salvo.</p>
                       </div>
                     )}
                 </div>
-            </TabsContent>
+            </div>
         ))}
+        </div>
          {prompts.length === 0 && (
           <div className="text-center py-16 text-muted-foreground border-2 border-dashed rounded-lg mt-4">
             <p className="text-lg font-medium">Sua biblioteca de prompts está vazia.</p>
-            <p className="text-sm">Use o formulário acima para adicionar seu primeiro prompt.</p>
+            <p className="text-sm">Clique em "Novo Prompt" para adicionar seu primeiro prompt.</p>
           </div>
         )}
          {prompts.length > 0 && promptsByTool.length === 0 && (
@@ -253,7 +254,6 @@ export default function PromptsPage() {
                 <p className="text-sm">Cadastre uma ferramenta na página "Ferramentas de IA" para associar seus prompts.</p>
             </div>
         )}
-      </Tabs>
     </div>
   );
 }
