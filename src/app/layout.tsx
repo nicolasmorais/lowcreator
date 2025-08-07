@@ -4,8 +4,8 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
-  title: 'Infoproduto Turbo',
-  description: 'Gerador e organizador de ideias de infoprodutos',
+  title: 'LowCreator',
+  description: 'Sua plataforma para criação de conteúdo.',
 };
 
 export default function RootLayout({

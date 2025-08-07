@@ -35,7 +35,7 @@ export function DashboardSidebar() {
              <Terminal className="h-6 w-6" />
            </div>
            <span className="font-headline text-xl font-semibold text-sidebar-foreground group-data-[collapsible=icon]:hidden">
-            Infoproduto Turbo
+            LowCreator
            </span>
         </Link>
       </SidebarHeader>

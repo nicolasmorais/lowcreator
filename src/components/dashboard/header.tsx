@@ -36,7 +36,7 @@ export function DashboardHeader() {
             <Button variant="ghost" className="relative h-10 w-10 rounded-full">
               <Avatar className="h-10 w-10">
                 <AvatarImage src="https://placehold.co/100x100.png" alt="User" data-ai-hint="user avatar" />
-                <AvatarFallback>IT</AvatarFallback>
+                <AvatarFallback>LC</AvatarFallback>
               </Avatar>
             </Button>
           </DropdownMenuTrigger>
@@ -45,7 +45,7 @@ export function DashboardHeader() {
               <div className="flex flex-col space-y-1">
                 <p className="text-sm font-medium leading-none">Criador</p>
                 <p className="text-xs leading-none text-muted-foreground">
-                  Infoproduto Turbo
+                  LowCreator
                 </p>
               </div>
             </DropdownMenuLabel>

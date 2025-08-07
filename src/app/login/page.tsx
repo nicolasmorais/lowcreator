@@ -38,7 +38,7 @@ export default function LoginPage() {
           <div className="mx-auto bg-primary text-primary-foreground p-3 rounded-full w-fit mb-4">
             <Terminal className="h-8 w-8" />
           </div>
-          <CardTitle className="text-3xl font-headline">Infoproduto Turbo</CardTitle>
+          <CardTitle className="text-3xl font-headline">LowCreator</CardTitle>
           <CardDescription>Acesse o painel para começar a criar.</CardDescription>
         </CardHeader>
         <form onSubmit={handleSubmit}>
