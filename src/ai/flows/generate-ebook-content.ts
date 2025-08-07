@@ -75,7 +75,7 @@ const generateEbookFlow = ai.defineFlow(
     outputSchema: GenerateEbookOutputSchema,
   },
   async input => {
-    const {output} = await prompt.generate({input});
+    const {output} = await prompt.generate({input: input});
     if (!output) {
         throw new Error("Failed to generate ebook content.");
     }
