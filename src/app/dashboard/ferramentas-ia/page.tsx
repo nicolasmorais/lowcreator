@@ -59,15 +59,6 @@ export default function FerramentasIaPage() {
             </Card>
         ))}
       </div>
-
-       <Card className="bg-muted/50 border-dashed">
-            <CardHeader>
-                <CardTitle>Por que usar links externos?</CardTitle>
-                <CardDescription>
-                   Plataformas como Claude e ChatGPT implementam medidas de segurança que impedem sua exibição em iframes dentro de outros sites. A abordagem de links externos garante que você use a versão oficial e mais segura de cada ferramenta, sem riscos de instabilidade ou problemas de segurança.
-                </CardDescription>
-            </CardHeader>
-        </Card>
     </div>
   );
 }
