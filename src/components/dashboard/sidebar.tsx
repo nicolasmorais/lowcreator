@@ -12,7 +12,7 @@ import {
   SidebarMenuButton,
   SidebarFooter
 } from '@/components/ui/sidebar';
-import { LayoutGrid, Lightbulb, BookOpen, FileCode, Video, Terminal, LogOut } from 'lucide-react';
+import { LayoutGrid, Lightbulb, BookOpen, FileCode, Video, Terminal, LogOut, Package } from 'lucide-react';
 import { Button } from '../ui/button';
 import { logout } from '@/app/actions';
 
@@ -22,6 +22,7 @@ const menuItems = [
   { href: '/dashboard/ebook', label: 'Gerador de Ebooks', icon: BookOpen },
   { href: '/dashboard/prompts', label: 'Notas de Prompts', icon: FileCode },
   { href: '/dashboard/videos', label: 'Galeria de Vídeos', icon: Video },
+  { href: '/dashboard/produtos-prontos', label: 'Produtos Prontos', icon: Package },
 ];
 
 export function DashboardSidebar() {
@@ -49,7 +50,7 @@ export function DashboardSidebar() {
                   tooltip={{ children: item.label, side: "right", align: "center" }}
                   className="justify-start"
                 >
-                  <Link href={item.href}>
+                  <Link href={item.href} className='flex items-center gap-2'>
                     <item.icon className="h-5 w-5" data-slot="icon" />
                     <span className="group-data-[collapsible=icon]:hidden">{item.label}</span>
                   </Link>
