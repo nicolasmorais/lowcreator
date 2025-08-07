@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useRef, useMemo } from 'react';
+import { useState, useMemo } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -12,6 +12,16 @@ import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useToast } from '@/hooks/use-toast';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  DialogClose
+} from "@/components/ui/dialog";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -52,46 +62,42 @@ export default function PromptsPage() {
   const { tools } = useTools();
   const [prompts, setPrompts] = useState<Prompt[]>(mockPrompts);
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const { toast } = useToast();
-  const formRef = useRef<HTMLFormElement>(null);
 
   const { register, handleSubmit, reset, setValue, control, formState: { errors } } = useForm<Omit<Prompt, 'id'>>({
     resolver: zodResolver(promptSchema),
     defaultValues: { name: '', prompt: '', toolId: '' },
   });
+  
+  const handleOpenModal = (prompt: Prompt | null = null) => {
+    if (prompt) {
+      setEditingId(prompt.id);
+      setValue('name', prompt.name);
+      setValue('prompt', prompt.prompt);
+      setValue('toolId', prompt.toolId);
+    } else {
+      setEditingId(null);
+      reset();
+    }
+    setIsModalOpen(true);
+  };
 
   const onSubmit = (data: Omit<Prompt, 'id'>) => {
     if (editingId) {
       setPrompts(prompts.map(p => (p.id === editingId ? { ...p, ...data } : p)));
-      setEditingId(null);
       toast({ title: 'Sucesso!', description: 'Prompt atualizado com sucesso.' });
     } else {
       setPrompts([{ id: Date.now().toString(), ...data }, ...prompts]);
       toast({ title: 'Sucesso!', description: 'Novo prompt salvo.' });
     }
     reset();
-  };
-
-  const handleEdit = (prompt: Prompt) => {
-    setEditingId(prompt.id);
-    setValue('name', prompt.name);
-    setValue('prompt', prompt.prompt);
-    setValue('toolId', prompt.toolId);
-    window.scrollTo({ top: formRef.current?.offsetTop, behavior: 'smooth' });
+    setIsModalOpen(false);
   };
 
   const handleDelete = (id: string) => {
     setPrompts(prompts.filter(p => p.id !== id));
-    if (editingId === id) {
-      setEditingId(null);
-      reset();
-    }
     toast({ variant: 'destructive', title: 'Excluído!', description: 'O prompt foi removido.' });
-  };
-
-  const handleCancel = () => {
-    setEditingId(null);
-    reset();
   };
   
   const handleCopy = (text: string) => {
@@ -106,69 +112,81 @@ export default function PromptsPage() {
     return tools.map(tool => ({
       ...tool,
       prompts: prompts.filter(p => p.toolId === tool.id)
-    })).filter(tool => tool.prompts.length > 0);
+    })).filter(tool => tool.prompts.length > 0 || tools.length > 0);
   }, [prompts, tools]);
 
   return (
     <div className="space-y-8">
-      <header>
-        <h1 className="text-4xl font-headline tracking-tight">Prompts</h1>
-        <p className="text-muted-foreground mt-2">
-          Crie e organize sua biblioteca de prompts para agilizar seu trabalho com IA.
-        </p>
+      <header className="flex justify-between items-start">
+        <div>
+          <h1 className="text-4xl font-headline tracking-tight">Prompts</h1>
+          <p className="text-muted-foreground mt-2">
+            Crie e organize sua biblioteca de prompts para agilizar seu trabalho com IA.
+          </p>
+        </div>
+        <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
+            <DialogTrigger asChild>
+                <Button onClick={() => handleOpenModal()}>
+                    <Plus className="mr-2 h-4 w-4" /> Novo Prompt
+                </Button>
+            </DialogTrigger>
+            <DialogContent className="sm:max-w-[625px]">
+              <form onSubmit={handleSubmit(onSubmit)}>
+                <DialogHeader>
+                    <DialogTitle>{editingId ? 'Editando Prompt' : 'Novo Prompt'}</DialogTitle>
+                     <DialogDescription>
+                        Preencha os campos abaixo para salvar seu prompt.
+                    </DialogDescription>
+                </DialogHeader>
+                <div className="space-y-4 py-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <Label htmlFor="name">Nome do Prompt</Label>
+                      <Input id="name" {...register('name')} />
+                      {errors.name && <p className="text-sm text-destructive mt-1">{errors.name.message}</p>}
+                    </div>
+                    <div>
+                      <Label htmlFor="toolId">Ferramenta de IA</Label>
+                      <Controller
+                          control={control}
+                          name="toolId"
+                          render={({ field }) => (
+                            <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
+                              <SelectTrigger>
+                                <SelectValue placeholder="Selecione a IA" />
+                              </SelectTrigger>
+                              <SelectContent>
+                                {tools.map(tool => (
+                                  <SelectItem key={tool.id} value={tool.id}>{tool.name}</SelectItem>
+                                ))}
+                              </SelectContent>
+                            </Select>
+                          )}
+                        />
+                        {errors.toolId && <p className="text-sm text-destructive mt-1">{errors.toolId.message}</p>}
+                    </div>
+                  </div>
+                  <div>
+                    <Label htmlFor="prompt">Conteúdo do Prompt</Label>
+                    <Textarea id="prompt" {...register('prompt')} rows={8} className="font-code" />
+                    {errors.prompt && <p className="text-sm text-destructive mt-1">{errors.prompt.message}</p>}
+                  </div>
+                </div>
+                <DialogFooter>
+                    <DialogClose asChild>
+                        <Button type="button" variant="outline">Cancelar</Button>
+                    </DialogClose>
+                    <Button type="submit">
+                      {editingId ? <Save className="mr-2 h-4 w-4" /> : <Plus className="mr-2 h-4 w-4" />}
+                      {editingId ? 'Salvar Alterações' : 'Salvar Prompt'}
+                    </Button>
+                </DialogFooter>
+              </form>
+            </DialogContent>
+        </Dialog>
       </header>
       
-      <Card className="shadow-lg sticky top-0 z-10" ref={formRef}>
-        <form onSubmit={handleSubmit(onSubmit)}>
-          <CardHeader>
-            <CardTitle>{editingId ? 'Editando Prompt' : 'Novo Prompt'}</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-               <div>
-                <Label htmlFor="name">Nome do Prompt</Label>
-                <Input id="name" {...register('name')} />
-                {errors.name && <p className="text-sm text-destructive mt-1">{errors.name.message}</p>}
-              </div>
-               <div>
-                 <Label htmlFor="toolId">Ferramenta de IA</Label>
-                 <Controller
-                    control={control}
-                    name="toolId"
-                    render={({ field }) => (
-                      <Select onValueChange={field.onChange} defaultValue={field.value} value={field.value}>
-                        <SelectTrigger>
-                          <SelectValue placeholder="Selecione a IA" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {tools.map(tool => (
-                            <SelectItem key={tool.id} value={tool.id}>{tool.name}</SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                    )}
-                  />
-                  {errors.toolId && <p className="text-sm text-destructive mt-1">{errors.toolId.message}</p>}
-               </div>
-            </div>
-           
-            <div>
-              <Label htmlFor="prompt">Conteúdo do Prompt</Label>
-              <Textarea id="prompt" {...register('prompt')} rows={6} className="font-code" />
-              {errors.prompt && <p className="text-sm text-destructive mt-1">{errors.prompt.message}</p>}
-            </div>
-          </CardContent>
-          <CardFooter className="flex justify-end gap-2">
-            {editingId && <Button type="button" variant="outline" onClick={handleCancel}>Cancelar</Button>}
-            <Button type="submit">
-              {editingId ? <Save className="mr-2 h-4 w-4" /> : <Plus className="mr-2 h-4 w-4" />}
-              {editingId ? 'Salvar Alterações' : 'Salvar Prompt'}
-            </Button>
-          </CardFooter>
-        </form>
-      </Card>
-
-      <Tabs defaultValue={promptsByTool[0]?.id} className="w-full">
+      <Tabs defaultValue={promptsByTool.length > 0 ? promptsByTool[0]?.id : "none"} className="w-full">
         <TabsList className="grid w-full grid-cols-3">
             {promptsByTool.map(tool => (
                 <TabsTrigger key={tool.id} value={tool.id}>{tool.name}</TabsTrigger>
@@ -191,7 +209,7 @@ export default function PromptsPage() {
                                       </Button>
                                     </DropdownMenuTrigger>
                                     <DropdownMenuContent align="end">
-                                      <DropdownMenuItem onClick={() => handleEdit(p)}>
+                                      <DropdownMenuItem onClick={() => handleOpenModal(p)}>
                                         <Edit className="mr-2 h-4 w-4" />
                                         <span>Editar</span>
                                       </DropdownMenuItem>
@@ -228,6 +246,12 @@ export default function PromptsPage() {
             <p className="text-lg font-medium">Sua biblioteca de prompts está vazia.</p>
             <p className="text-sm">Use o formulário acima para adicionar seu primeiro prompt.</p>
           </div>
+        )}
+         {prompts.length > 0 && promptsByTool.length === 0 && (
+            <div className="text-center py-16 text-muted-foreground border-2 border-dashed rounded-lg mt-4">
+                <p className="text-lg font-medium">Nenhuma ferramenta de IA encontrada.</p>
+                <p className="text-sm">Cadastre uma ferramenta na página "Ferramentas de IA" para associar seus prompts.</p>
+            </div>
         )}
       </Tabs>
     </div>
