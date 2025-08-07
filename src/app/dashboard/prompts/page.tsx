@@ -8,10 +8,11 @@ import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { Plus, Trash2, Edit, Save } from 'lucide-react';
+import { Plus, Trash2, Edit, Save, ClipboardPaste } from 'lucide-react';
 import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
+import { useToast } from '@/hooks/use-toast';
 
 type Prompt = {
   id: string;
@@ -34,6 +35,7 @@ const mockPrompts: Prompt[] = [
 export default function PromptsPage() {
   const [prompts, setPrompts] = useState<Prompt[]>(mockPrompts);
   const [editingId, setEditingId] = useState<string | null>(null);
+  const { toast } = useToast();
 
   const { control, handleSubmit, register, reset, setValue, formState: { errors } } = useForm<Prompt>({
     resolver: zodResolver(promptSchema),
@@ -70,6 +72,24 @@ export default function PromptsPage() {
     reset();
   };
 
+  const handlePaste = async () => {
+    try {
+      const text = await navigator.clipboard.readText();
+      setValue('prompt', text, { shouldValidate: true });
+      toast({
+        title: 'Conteúdo Colado!',
+        description: 'O texto da área de transferência foi colado no prompt.',
+      });
+    } catch (err) {
+      console.error('Falha ao colar:', err);
+      toast({
+        variant: 'destructive',
+        title: 'Erro ao Colar',
+        description: 'Não foi possível ler o conteúdo da área de transferência.',
+      });
+    }
+  };
+
   return (
     <div className="grid lg:grid-cols-3 gap-8">
       <div className="lg:col-span-1">
@@ -97,7 +117,13 @@ export default function PromptsPage() {
                 {errors.description && <p className="text-sm text-destructive mt-1">{errors.description.message}</p>}
               </div>
               <div>
-                <Label htmlFor="prompt">Prompt</Label>
+                <div className="flex justify-between items-center mb-1">
+                  <Label htmlFor="prompt">Prompt</Label>
+                  <Button type="button" variant="ghost" size="sm" onClick={handlePaste} className="text-xs px-2 py-1 h-auto">
+                    <ClipboardPaste className="mr-1 h-3 w-3" />
+                    Colar
+                  </Button>
+                </div>
                 <Textarea id="prompt" {...register('prompt')} rows={6} className="font-code" />
                  {errors.prompt && <p className="text-sm text-destructive mt-1">{errors.prompt.message}</p>}
               </div>
