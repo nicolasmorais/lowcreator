@@ -54,6 +54,18 @@ const prompt = ai.definePrompt({
 🎯 Tema do ebook:
 {{{description}}}
 `,
+  config: {
+    safetySettings: [
+        {
+            category: 'HARM_CATEGORY_DANGEROUS_CONTENT',
+            threshold: 'BLOCK_NONE',
+        },
+        {
+            category: 'HARM_CATEGORY_HARASSMENT',
+            threshold: 'BLOCK_NONE',
+        },
+    ]
+  }
 });
 
 const generateEbookFlow = ai.defineFlow(
@@ -63,7 +75,10 @@ const generateEbookFlow = ai.defineFlow(
     outputSchema: GenerateEbookOutputSchema,
   },
   async input => {
-    const {output} = await prompt(input);
-    return output!;
+    const {output} = await prompt.generate({input});
+    if (!output) {
+        throw new Error("Failed to generate ebook content.");
+    }
+    return output;
   }
 );
