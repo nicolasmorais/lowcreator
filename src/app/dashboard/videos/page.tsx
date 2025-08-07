@@ -82,7 +82,7 @@ export default function VideosPage() {
     <div className="space-y-8">
       <header className="flex justify-between items-start">
         <div>
-          <h1 className="text-4xl font-headline tracking-tight">Galeria de Vídeos</h1>
+          <h1 className="text-4xl font-headline tracking-tight">Lista de Vídeos</h1>
           <p className="text-muted-foreground mt-2">
             Salve e organize seus vídeos de referência com títulos e comentários.
           </p>
@@ -177,7 +177,7 @@ export default function VideosPage() {
         {videos.length === 0 && (
             <div className="col-span-full text-center py-16 text-muted-foreground border-2 border-dashed rounded-lg">
                 <VideoIcon className="mx-auto h-12 w-12" />
-                <h3 className="mt-4 text-lg font-medium">Sua galeria de vídeos está vazia</h3>
+                <h3 className="mt-4 text-lg font-medium">Sua lista de vídeos está vazia</h3>
                 <p className="mt-1 text-sm">Clique em "Adicionar Vídeo" para começar.</p>
             </div>
         )}
