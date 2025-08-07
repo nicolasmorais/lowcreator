@@ -8,7 +8,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { Plus, Trash2, Edit, Save, ClipboardPaste } from 'lucide-react';
+import { Plus, Trash2, Edit, Save, ClipboardPaste, Copy } from 'lucide-react';
 import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -89,6 +89,14 @@ export default function PromptsPage() {
       });
     }
   };
+  
+  const handleCopy = (text: string) => {
+    navigator.clipboard.writeText(text);
+    toast({
+      title: 'Prompt Copiado!',
+      description: 'O conteúdo do prompt foi copiado para a área de transferência.',
+    });
+  };
 
   return (
     <div className="grid lg:grid-cols-3 gap-8">
@@ -159,6 +167,7 @@ export default function PromptsPage() {
                             <pre className="whitespace-pre-wrap font-code text-sm text-foreground">{p.prompt}</pre>
                         </div>
                         <div className="flex justify-end gap-2 mt-4">
+                        <Button variant="ghost" size="sm" onClick={() => handleCopy(p.prompt)}><Copy className="mr-2 h-4 w-4" /> Copiar</Button>
                         <Button variant="ghost" size="sm" onClick={() => handleEdit(p)}><Edit className="mr-2 h-4 w-4" /> Editar</Button>
                         <Button variant="ghost" size="sm" className="text-destructive hover:text-destructive" onClick={() => handleDelete(p.id)}><Trash2 className="mr-2 h-4 w-4" /> Deletar</Button>
                         </div>
