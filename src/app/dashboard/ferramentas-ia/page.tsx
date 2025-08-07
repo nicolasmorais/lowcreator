@@ -1,14 +1,14 @@
-
 'use client';
 
 import { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger, DialogClose } from "@/components/ui/dialog";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { ExternalLink, Bot, Clapperboard, BrainCircuit, FileCode, Plus, Edit, Trash2, Save } from "lucide-react";
+import { ExternalLink, Bot, BrainCircuit, FileCode, Plus, Edit, Trash2, Save, MoreVertical } from "lucide-react";
 
 type Tool = {
   id: string;
@@ -133,7 +133,7 @@ export default function FerramentasIaPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {tools.map(tool => (
-            <Card key={tool.id} className="flex flex-col text-center shadow-lg hover:shadow-xl transition-shadow duration-300">
+            <Card key={tool.id} className="flex flex-col text-center shadow-lg hover:shadow-xl transition-shadow duration-300 relative group">
                 <CardHeader>
                     <div className="mx-auto bg-primary/10 text-primary p-3 rounded-full w-fit mb-3">
                         {tool.icon}
@@ -145,18 +145,34 @@ export default function FerramentasIaPage() {
                         {tool.description}
                     </p>
                 </CardContent>
-                <CardFooter className="flex-col gap-2">
+                <CardFooter className="flex-col gap-2 pt-6">
                     <Button asChild size="lg" className="w-full">
                         <a href={tool.href} target="_blank" rel="noopener noreferrer">
                         <ExternalLink className="mr-2 h-5 w-5" />
                         Abrir {tool.name}
                         </a>
                     </Button>
-                    <div className="flex justify-center gap-1 w-full mt-2">
-                      <Button variant="ghost" size="sm" onClick={() => handleOpenModal(tool)}><Edit className="h-4 w-4 mr-1"/> Editar</Button>
-                      <Button variant="ghost" size="sm" className="text-destructive hover:text-destructive" onClick={() => handleDelete(tool.id)}><Trash2 className="h-4 w-4 mr-1"/> Excluir</Button>
-                    </div>
                 </CardFooter>
+                 <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button variant="ghost" size="icon" className="h-8 w-8">
+                          <MoreVertical className="h-4 w-4" />
+                          <span className="sr-only">Opções</span>
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end">
+                        <DropdownMenuItem onClick={() => handleOpenModal(tool)}>
+                          <Edit className="mr-2 h-4 w-4" />
+                          <span>Editar</span>
+                        </DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => handleDelete(tool.id)} className="text-destructive">
+                           <Trash2 className="mr-2 h-4 w-4" />
+                          <span>Excluir</span>
+                        </DropdownMenuItem>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                  </div>
             </Card>
         ))}
         {tools.length === 0 && (
