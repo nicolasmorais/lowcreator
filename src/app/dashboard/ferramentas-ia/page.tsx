@@ -1,7 +1,7 @@
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
-import { ExternalLink, Bot, Clapperboard, BrainCircuit } from "lucide-react";
+import { ExternalLink, Bot, Clapperboard, BrainCircuit, FileCode } from "lucide-react";
 
 const tools = [
   {
@@ -17,10 +17,10 @@ const tools = [
     icon: <BrainCircuit className="h-8 w-8" />
   },
   {
-    name: "DeepSake",
-    description: "Crie vídeos de deepfake para entretenimento e conteúdo viral.",
-    href: "https://deepsake.com/",
-    icon: <Clapperboard className="h-8 w-8" />
+    name: "DeepSeek",
+    description: "Plataforma de IA com foco em modelos de linguagem e código.",
+    href: "https://www.deepseek.com/",
+    icon: <FileCode className="h-8 w-8" />
   },
 ]
 
